@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bruno vet view</title><meta name="robots" content="noindex,nofollow"></head><body>
+<!--
+  Bruno: the read-only page a vet sees after scanning an owner's QR code.
+  Open this file with ?demo=1 to see it with fictional sample data (no server needed).
+  To use it for real, set your own Supabase project below and open it as ?vet=<token>.
+-->
+<script>
+window.BRUNO_CLOUD={url:"",key:""};
+const params=new URLSearchParams(location.search);
+const DEMO=params.has("demo");
+const VET_TOKEN=params.get("vet")||(DEMO?"demo":"");
+if(DEMO){window.BRUNO_CLOUD.url="https://demo.invalid";window.BRUNO_CLOUD.key="demo";}
+const BC=window.BRUNO_CLOUD;
+const CLOUD_OK=!!(BC.url&&BC.key);
+document.documentElement.classList.add("vetmode");
+if(DEMO){
+  const SHARE={"v": 1, "created": "2026-12-26T14:00:00Z", "dog": {"name": "Biscuit", "breed": "Golden retriever", "age": "6 yrs", "weight": "29 kg", "cond": "Atopic dermatitis", "vet": "Dr. Sample \u00b7 Riverside Vet"}, "meds": [{"name": "Apoquel", "dose": "16 mg tablet", "sched": "Every 12 hours", "food": "With food", "course": "Ongoing", "finished": false, "last": 1798300000000, "once": false, "given14": 26, "skipped14": 1}, {"name": "Amoxicillin", "dose": "500 mg", "sched": "Every 12 hours", "food": "With food", "course": "Course finished", "finished": true, "last": 1796000000000, "once": false, "given14": 0, "skipped14": 0}], "vax": [{"name": "Rabies", "given": "2026-01-10", "due": "2027-01-10", "note": ""}, {"name": "DHPP", "given": "2025-03-02", "due": "2026-03-02", "note": ""}], "labs": [{"date": "2026-12-20", "lab": "Sample Lab", "vals": [{"n": "WBC", "v": 19, "u": "x10^9/L", "lo": 6, "hi": 17}, {"n": "ALT", "v": 58, "u": "U/L", "lo": 10, "hi": 100}]}, {"date": "2026-06-01", "lab": "Sample Lab", "vals": [{"n": "WBC", "v": 11, "u": "x10^9/L", "lo": 6, "hi": 17}, {"n": "ALT", "v": 64, "u": "U/L", "lo": 10, "hi": 100}]}], "rrh": [{"time": 1797000000000, "bpm": 22, "state": "asleep"}, {"time": 1797500000000, "bpm": 24, "state": "resting"}, {"time": 1798000000000, "bpm": 27, "state": "asleep"}], "rrl": 30, "qs": ["Is the itching getting better on this dose?", "Should we repeat the blood test in 3 months?"], "ev": {"name": "City Emergency Vet", "phone": "+00 000 000 000", "addr": "Sample street"}, "docs": [{"id": "d1", "type": "rx", "label": "Prescription", "title": "", "med": "Apoquel", "dose": "16 mg tablet", "freq": "twice daily", "dur": "ongoing", "vet": "Dr. Sample \u00b7 Riverside Vet", "date": "3 Dec 2026", "dateISO": "2026-12-03", "due": "", "batch": "", "raw": "Rx Apoquel 16mg BID ongoing (sample text)", "hasImage": true, "added": 1796000000000}, {"id": "d2", "type": "blood", "label": "Blood test", "title": "CBC and chemistry", "med": "", "dose": "", "freq": "", "dur": "", "vet": "Dr. Earlier \u00b7 Old Town Vet", "date": "20 Jun 2025", "dateISO": "2025-06-20", "due": "", "batch": "", "raw": "WBC 11 ALT 64 (sample text)", "hasImage": true, "added": 1790000000000}]}, IMG={"d1": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27300%27%20height%3D%27380%27%3E%3Crect%20width%3D%27300%27%20height%3D%27380%27%20fill%3D%27%23fbfaf5%27/%3E%3Crect%20x%3D%2714%27%20y%3D%2714%27%20width%3D%27272%27%20height%3D%27352%27%20fill%3D%27none%27%20stroke%3D%27%23cfc8b8%27/%3E%3Ctext%20x%3D%2728%27%20y%3D%2750%27%20font-family%3D%27sans-serif%27%20font-size%3D%2718%27%20font-weight%3D%27700%27%20fill%3D%27%23213A2D%27%3EPRESCRIPTION%20%28sample%29%3C/text%3E%3Ctext%20x%3D%2728%27%20y%3D%2790%27%20font-family%3D%27sans-serif%27%20font-size%3D%2714%27%20fill%3D%27%23444%27%3EPatient%3A%20Biscuit%3C/text%3E%3Ctext%20x%3D%2728%27%20y%3D%27118%27%20font-family%3D%27sans-serif%27%20font-size%3D%2714%27%20fill%3D%27%23444%27%3EApoquel%2016%20mg%3C/text%3E%3Ctext%20x%3D%2728%27%20y%3D%27146%27%20font-family%3D%27sans-serif%27%20font-size%3D%2714%27%20fill%3D%27%23444%27%3ETwice%20daily%3C/text%3E%3Ctext%20x%3D%2728%27%20y%3D%27174%27%20font-family%3D%27sans-serif%27%20font-size%3D%2714%27%20fill%3D%27%23444%27%3EDr.%20Sample%3C/text%3E%3C/svg%3E", "d2": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27300%27%20height%3D%27380%27%3E%3Crect%20width%3D%27300%27%20height%3D%27380%27%20fill%3D%27%23fbfaf5%27/%3E%3Crect%20x%3D%2714%27%20y%3D%2714%27%20width%3D%27272%27%20height%3D%27352%27%20fill%3D%27none%27%20stroke%3D%27%23cfc8b8%27/%3E%3Ctext%20x%3D%2728%27%20y%3D%2750%27%20font-family%3D%27sans-serif%27%20font-size%3D%2718%27%20font-weight%3D%27700%27%20fill%3D%27%23213A2D%27%3EBLOOD%20TEST%20%28sample%29%3C/text%3E%3Ctext%20x%3D%2728%27%20y%3D%2790%27%20font-family%3D%27sans-serif%27%20font-size%3D%2714%27%20fill%3D%27%23444%27%3EPatient%3A%20Biscuit%3C/text%3E%3Ctext%20x%3D%2728%27%20y%3D%27118%27%20font-family%3D%27sans-serif%27%20font-size%3D%2714%27%20fill%3D%27%23444%27%3EWBC%2011%20%20%20ALT%2064%3C/text%3E%3Ctext%20x%3D%2728%27%20y%3D%27146%27%20font-family%3D%27sans-serif%27%20font-size%3D%2714%27%20fill%3D%27%23444%27%3ESample%20Lab%3C/text%3E%3C/svg%3E"};
+  const realFetch=window.fetch.bind(window);
+  window.fetch=function(u,o){
+    const s=String(u);
+    if(s.indexOf("/rpc/get_share_file")>-1){const doc=JSON.parse(o.body).p_doc;return Promise.resolve(new Response(JSON.stringify(IMG[doc]||null),{status:200,headers:{"Content-Type":"application/json"}}));}
+    if(s.indexOf("/rpc/get_share")>-1){return Promise.resolve(new Response(JSON.stringify({data:SHARE,created_at:SHARE.created,expires_at:"2027-01-25T14:00:00Z"}),{status:200,headers:{"Content-Type":"application/json"}}));}
+    return realFetch(u,o);};
+}
+</script>
+<script>
+/* ===== Vet view: opened by scanning the owner's QR (?vet=token) ===== */
+(function(){
+if(!VET_TOKEN)return;
+document.documentElement.classList.remove("spl");
+document.title="Health record · Bruno";
+const $=s=>document.querySelector(s);
+const E=t=>String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fd=iso=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(iso||"");return m?(+m[3])+" "+MON[+m[2]-1]+" "+m[1]:(iso||"");};
+const fdt=ts=>{if(!ts)return "";const d=new Date(ts);return d.getDate()+" "+MON[d.getMonth()]+" "+d.getFullYear()+", "+d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});};
+const CSS=`
+html.vetmode body>*:not(#vetview):not(script):not(style):not(link){display:none!important}
+html.vetmode,html.vetmode body{background:#f4f1e9!important;overflow:auto!important;height:auto!important;min-height:0!important;display:block!important;padding:0!important;margin:0!important;width:auto!important;max-width:none!important}
+#vetview{display:block;width:100%;min-width:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1c2a22;line-height:1.5;max-width:880px;margin:0 auto;padding:0 16px 60px}
+#vetview,#vetview *{box-sizing:border-box}
+#vetview h1,#vetview h2,#vetview h3{font-family:Sora,Inter,system-ui,sans-serif;letter-spacing:-.01em;margin:0}
+.vbar{display:flex;align-items:center;justify-content:space-between;padding:18px 0 10px}
+.vlogo{font-family:Sora,system-ui,sans-serif;font-weight:700;font-size:18px;color:#213A2D;display:flex;align-items:center;gap:8px}
+.vlogo i{width:22px;height:22px;border-radius:50%;background:#C8642F;display:inline-block}
+.vact button{font:inherit;font-size:13px;border:1px solid #cfc8b8;background:#fff;color:#213A2D;border-radius:999px;padding:8px 14px;cursor:pointer;margin-left:6px}
+.vact button:hover{border-color:#213A2D}
+.vhero{background:#213A2D;color:#f6f1e4;border-radius:22px;padding:26px 24px;margin-top:6px}
+.vhero h1{font-size:34px;font-weight:700}
+.vchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.vchips span{background:rgba(255,255,255,.12);border-radius:999px;padding:5px 12px;font-size:13px}
+.vhero p{margin:14px 0 0;font-size:13px;opacity:.8}
+.vnav{position:sticky;top:0;z-index:5;background:#f4f1e9;display:flex;gap:6px;overflow-x:auto;padding:12px 0;margin:6px 0 4px;-webkit-overflow-scrolling:touch}
+.vnav a{white-space:nowrap;text-decoration:none;color:#213A2D;font-size:13px;border:1px solid #d7d0bf;background:#fff;border-radius:999px;padding:7px 13px}
+.vsec{background:#fff;border:1px solid #e4dece;border-radius:18px;padding:20px 20px 22px;margin-top:14px;scroll-margin-top:60px}
+.vsec h2{font-size:19px;margin-bottom:4px}.vsec .vsub{font-size:13px;color:#667267;margin:0 0 14px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.vk{border:1px solid #e4dece;border-radius:14px;padding:13px 14px;background:#fbfaf5}
+.vk b{display:block;font-family:Sora,system-ui,sans-serif;font-size:22px;color:#213A2D}.vk span{font-size:12.5px;color:#667267}
+.vrow{border-top:1px solid #eee8d9;padding:12px 0}.vrow:first-of-type{border-top:0}
+.vrow .t{font-weight:600}.vrow .m{font-size:13px;color:#667267}
+.vtag{display:inline-block;font-size:11.5px;border-radius:999px;padding:2px 9px;background:#e9efe9;color:#2f5a42;margin-left:6px;font-weight:600}
+.vtag.warn{background:#fbe6df;color:#a43f26}.vtag.old{background:#eee;color:#666}
+table.vt{width:100%;border-collapse:collapse;font-size:13.5px}
+.vt th{text-align:left;font-weight:600;color:#667267;font-size:12px;padding:6px 8px;border-bottom:1px solid #e4dece}
+.vt td{padding:7px 8px;border-bottom:1px solid #f0ebde;vertical-align:top}
+.vt .out{color:#a43f26;font-weight:700}
+.vscroll{overflow-x:auto}
+.vfilters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.vfilters button{font:inherit;font-size:12.5px;border:1px solid #d7d0bf;background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;color:#213A2D}
+.vfilters button.on{background:#213A2D;color:#fff;border-color:#213A2D}
+.vdoc{display:grid;grid-template-columns:110px 1fr;gap:14px;border-top:1px solid #eee8d9;padding:14px 0}
+.vdoc:first-of-type{border-top:0}
+.vimg{width:110px;height:130px;border-radius:12px;background:#ece6d6;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#8a8a7a;font-size:11px;text-align:center;cursor:zoom-in}
+.vimg img{width:100%;height:100%;object-fit:cover}
+.vdoc .t{font-weight:600}.vdoc .m{font-size:13px;color:#667267}
+.vdoc dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:8px 0 0;font-size:13.5px}.vdoc dt{color:#667267}.vdoc dd{margin:0}
+.vdoc details{margin-top:8px;font-size:13px}.vdoc summary{cursor:pointer;color:#2f5a42}
+.vdoc pre{white-space:pre-wrap;background:#f6f3ea;border-radius:10px;padding:10px;font-size:12px;max-height:240px;overflow:auto;margin:6px 0 0}
+.vlb{position:fixed;inset:0;background:rgba(10,16,12,.92);z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;padding:14px}
+.vlb.on{display:flex}.vlb img{max-width:100%;max-height:82vh;border-radius:8px;background:#fff}
+.vlb a,.vlb button{margin-top:12px;color:#fff;font:inherit;font-size:14px;background:transparent;border:1px solid #ffffff66;border-radius:999px;padding:8px 16px;text-decoration:none;cursor:pointer;margin-left:6px}
+.vtl{position:relative;margin-left:8px;border-left:2px solid #e4dece;padding-left:16px}
+.vtl div{position:relative;padding:0 0 14px}.vtl div:before{content:"";position:absolute;left:-23px;top:6px;width:10px;height:10px;border-radius:50%;background:#C8642F}
+.vtl .d{font-size:12px;color:#667267}.vtl .e{font-weight:600}
+.vfoot{font-size:12px;color:#667267;margin-top:22px;text-align:center}
+.vmsg{background:#fff;border:1px solid #e4dece;border-radius:18px;padding:30px 22px;margin-top:30px;text-align:center}
+@media print{html.vetmode body{background:#fff!important}.vnav,.vact,.vfilters,.vlb{display:none!important}.vsec,.vhero{break-inside:avoid;border-radius:0}.vhero{background:#fff;color:#000;border:1px solid #999}.vchips span{background:#eee;color:#000}.vdoc details{display:block}.vdoc details>*{display:block}.vdoc pre{max-height:none}.vimg{cursor:auto}}
+`;
+const st=document.createElement("style");st.textContent=CSS;document.head.appendChild(st);
+const root=document.createElement("div");root.id="vetview";document.body.appendChild(root);
+const top='<div class="vbar"><div class="vlogo"><i></i>Bruno</div><div class="vact" id="vact"></div></div>';
+root.innerHTML=top+'<div class="vmsg">Opening the health record…</div>';
+
+async function rpc(fn,body){const r=await fetch(BC.url+"/rest/v1/rpc/"+fn,{method:"POST",headers:Object.assign({apikey:BC.key,"Content-Type":"application/json"},/^eyJ/.test(BC.key)?{Authorization:"Bearer "+BC.key}:{}),body:JSON.stringify(body)});if(!r.ok)throw new Error(String(r.status));return r.json();}
+function msg(h){root.innerHTML=top+'<div class="vmsg">'+h+'</div><p class="vfoot">Bruno · a health record app for dogs</p>';}
+if(!CLOUD_OK){msg("<h2>This copy of Bruno can't open records.</h2>");return;}
+rpc("get_share",{p_token:VET_TOKEN}).then(res=>{
+  if(!res||!res.data){msg("<h2>This link has expired or was stopped.</h2><p>Please ask the dog's owner for a new QR code.</p>");return;}
+  draw(res.data,res);
+}).catch(()=>msg("<h2>Couldn't load the record.</h2><p>Check your connection and <a href='javascript:location.reload()'>try again</a>.</p>"));
+
+function draw(D,R){
+  const dg=D.dog||{},docsL=(D.docs||[]).slice(),labs=(D.labs||[]).slice().sort((a,b)=>b.date.localeCompare(a.date)),vax=(D.vax||[]).slice();
+  const dateOf=d=>d.dateISO||(d.added?new Date(d.added).toISOString().slice(0,10):"");
+  docsL.sort((a,b)=>dateOf(b).localeCompare(dateOf(a)));
+  /* vets seen */
+  const vm={};const addVet=(n,iso)=>{n=(n||"").trim();if(!n)return;const k=n.toLowerCase();const v=vm[k]||(vm[k]={name:n,first:"",last:"",n:0});if(iso){if(!v.first||iso<v.first)v.first=iso;if(!v.last||iso>v.last)v.last=iso;}v.n++;};
+  docsL.forEach(d=>addVet(d.vet,dateOf(d)));
+  const vets=Object.keys(vm).map(k=>vm[k]).sort((a,b)=>(b.last||"").localeCompare(a.last||""));
+  const curVet=(dg.vet||"").trim();
+  const medsAct=(D.meds||[]).filter(m=>!m.finished),medsOld=(D.meds||[]).filter(m=>m.finished);
+  const dueV=vax.filter(v=>v.due).sort((a,b)=>a.due.localeCompare(b.due));
+  const today=new Date().toISOString().slice(0,10);
+  const H=[];
+  H.push('<div class="vhero"><h1>'+E(dg.name||"Dog")+'</h1><div class="vchips">'+[dg.breed,dg.age,dg.weight,dg.cond?"Condition: "+dg.cond:"",curVet?"Vet: "+curVet:""].filter(Boolean).map(x=>"<span>"+E(x)+"</span>").join("")+'</div><p>Shared by the owner on '+E(fd((D.created||"").slice(0,10)))+' · link valid until '+E(fd((R.expires_at||"").slice(0,10)))+'. Prepared from the owner\'s own entries and scanned documents.</p></div>');
+  H.push('<nav class="vnav"><a href="#v_over">Overview</a><a href="#v_meds">Medicines</a><a href="#v_docs">Reports &amp; files</a><a href="#v_vax">Vaccines</a><a href="#v_labs">Blood tests</a><a href="#v_br">Breathing</a><a href="#v_tl">Timeline</a><a href="#v_q">Questions</a></nav>');
+  /* overview */
+  const last=labs[0],nextV=dueV.find(v=>v.due>=today),overdue=dueV.filter(v=>v.due<today&&!vax.some(x=>x.name===v.name&&x.given&&x.given>=v.due));
+  H.push('<section class="vsec" id="v_over"><h2>Overview</h2><p class="vsub">The essentials at a glance.</p><div class="vgrid">'
+   +'<div class="vk"><b>'+medsAct.length+'</b><span>current medicine'+(medsAct.length===1?"":"s")+'</span></div>'
+   +'<div class="vk"><b>'+docsL.length+'</b><span>scanned report'+(docsL.length===1?"":"s")+' and files</span></div>'
+   +'<div class="vk"><b>'+(last?E(fd(last.date)):"None")+'</b><span>latest blood test</span></div>'
+   +'<div class="vk"><b>'+(nextV?E(fd(nextV.due)):"None set")+'</b><span>'+(nextV?E(nextV.name)+" due next":"next vaccine due")+'</span></div></div>'
+   +(overdue.length?'<p style="margin:12px 0 0"><span class="vtag warn">Possibly overdue</span> '+overdue.map(v=>E(v.name)+" ("+E(fd(v.due))+")").join(", ")+'</p>':"")
+   +'<h3 style="font-size:15px;margin:18px 0 6px">Vets who have seen '+E(dg.name||"this dog")+'</h3>'
+   +(vets.length||curVet?[curVet&&!vm[curVet.toLowerCase()]?{name:curVet,first:"",last:"",n:0}:null].concat(vets).filter(Boolean).map((v,i)=>{const isCur=curVet&&v.name.toLowerCase()===curVet.toLowerCase();return '<div class="vrow"><span class="t">'+E(v.name)+'</span>'+(isCur?'<span class="vtag">Current vet</span>':(i>0||curVet?'<span class="vtag old">Earlier</span>':""))+'<div class="m">'+(v.n?v.n+' document'+(v.n===1?"":"s"):"No documents")+(v.first?' · '+E(fd(v.first))+(v.last&&v.last!==v.first?' to '+E(fd(v.last)):""):"")+'</div></div>';}).join(""):'<p class="vsub">No vet names were found on the documents.</p>')
+   +(D.ev?'<h3 style="font-size:15px;margin:18px 0 6px">Emergency vet</h3><div class="vrow"><span class="t">'+E(D.ev.name)+'</span><div class="m">'+E([D.ev.phone,D.ev.addr].filter(Boolean).join(" · "))+'</div></div>':"")
+   +'</section>');
+  /* medicines */
+  const mrow=m=>'<div class="vrow"><span class="t">'+E(m.name)+'</span>'+(m.course?'<span class="vtag '+(m.finished?"old":"")+'">'+E(m.course)+'</span>':"")+'<div class="m">'+E([m.dose,m.sched,m.food&&m.food!=="Ask your vet"?m.food:""].filter(Boolean).join(" · "))+'</div><div class="m">'+(m.last?"Last given "+E(fdt(m.last))+" · ":"")+(m.once?"":"last 14 days: "+m.given14+" given"+(m.skipped14?", "+m.skipped14+" skipped":""))+'</div></div>';
+  H.push('<section class="vsec" id="v_meds"><h2>Medicines</h2><p class="vsub">Doses are logged by the owner at home.</p>'+(medsAct.length?medsAct.map(mrow).join(""):'<p class="vsub">No current medicines.</p>')
+   +(medsOld.length?'<h3 style="font-size:15px;margin:16px 0 4px">Past medicines</h3>'+medsOld.map(mrow).join(""):"")+'</section>');
+  /* documents */
+  const types=[["","All"],["rx","Prescriptions"],["vax","Vaccines"],["scan","Scans"],["blood","Blood tests"],["other","Other"]];
+  H.push('<section class="vsec" id="v_docs"><h2>Reports &amp; files</h2><p class="vsub">Everything the owner scanned, newest first. Tap a picture to enlarge or save it. The text was read by Bruno from the photo, so check it against the image.</p>'
+   +(docsL.length?'<div class="vfilters" id="vf_t">'+types.map((t,i)=>'<button type="button" data-t="'+t[0]+'" class="'+(i?"":"on")+'">'+t[1]+'</button>').join("")+'</div>'
+   +(vets.length>1?'<div class="vfilters" id="vf_v"><button type="button" data-v="" class="on">All vets</button>'+vets.map(v=>'<button type="button" data-v="'+E(v.name.toLowerCase())+'">'+E(v.name)+'</button>').join("")+'</div>':"")
+   +'<div id="vdocs">'+docsL.map(d=>{const info=[["Medicine",d.med],["Dose",d.dose],["How often",d.freq],["Duration",d.dur],["Given",d.type==="vax"?d.title:""],["Batch",d.batch],["Next due",d.due?fd(d.due):""],["Vet",d.vet]].filter(x=>x[1]);
+     return '<div class="vdoc" data-t="'+E(d.type)+'" data-v="'+E((d.vet||"").toLowerCase())+'"><div class="vimg" data-doc="'+E(d.id)+'">'+(d.hasImage?"Loading…":"No photo")+'</div><div><div class="t">'+E(d.title||d.med||d.label)+'<span class="vtag">'+E(d.label)+'</span></div><div class="m">'+E(d.dateISO?fd(d.dateISO):(d.date||"Date not read"))+(d.vet?" · "+E(d.vet):"")+'</div>'
+     +(info.length?'<dl>'+info.map(x=>'<dt>'+x[0]+'</dt><dd>'+E(x[1])+'</dd>').join("")+'</dl>':"")
+     +(d.raw?'<details><summary>Text read from the document</summary><pre>'+E(d.raw)+'</pre></details>':"")+'</div></div>';}).join("")+'</div>'
+   :'<p class="vsub">No documents were shared.</p>')+'</section>');
+  /* vaccines */
+  H.push('<section class="vsec" id="v_vax"><h2>Vaccines</h2><p class="vsub">Given and due dates.</p>'+(vax.length?'<div class="vscroll"><table class="vt"><tr><th>Vaccine</th><th>Given</th><th>Next due</th><th>Note</th></tr>'+vax.slice().sort((a,b)=>(b.given||b.due||"").localeCompare(a.given||a.due||"")).map(v=>'<tr><td>'+E(v.name)+'</td><td>'+(v.given?E(fd(v.given)):"")+'</td><td>'+(v.due?E(fd(v.due)):"")+'</td><td>'+E(v.note||"")+'</td></tr>').join("")+'</table></div>':'<p class="vsub">None recorded.</p>')+'</section>');
+  /* labs */
+  const flagged=x=>(x.lo!=null&&x.v<x.lo)||(x.hi!=null&&x.v>x.hi)||x.flag;
+  let labH='<p class="vsub">Values as entered or read from reports. Highlighted values are outside the report\'s own reference range.</p>';
+  if(labs.length>1){const names=[];labs.slice(0,5).forEach(t=>t.vals.forEach(x=>{if(names.indexOf(x.n)<0)names.push(x.n);}));const multi=names.filter(n=>labs.slice(0,5).filter(t=>t.vals.some(x=>x.n===n)).length>1);
+    if(multi.length)labH+='<h3 style="font-size:15px;margin:6px 0">Trend</h3><div class="vscroll"><table class="vt"><tr><th>Value</th>'+labs.slice(0,5).map(t=>'<th>'+E(fd(t.date))+'</th>').join("")+'</tr>'+multi.map(n=>'<tr><td>'+E(n)+'</td>'+labs.slice(0,5).map(t=>{const x=t.vals.find(y=>y.n===n);return '<td class="'+(x&&flagged(x)?"out":"")+'">'+(x?E(x.v+(x.u?" "+x.u:"")):"")+'</td>';}).join("")+'</tr>').join("")+'</table></div>';}
+  labH+=labs.map(t=>'<h3 style="font-size:15px;margin:16px 0 6px">'+E(fd(t.date))+(t.lab?" · "+E(t.lab):"")+'</h3><div class="vscroll"><table class="vt"><tr><th>Test</th><th>Result</th><th>Reference</th></tr>'+t.vals.map(x=>'<tr><td>'+E(x.n)+'</td><td class="'+(flagged(x)?"out":"")+'">'+E(x.v+(x.u?" "+x.u:""))+'</td><td>'+(x.lo!=null||x.hi!=null?E((x.lo!=null?x.lo:"")+" – "+(x.hi!=null?x.hi:"")):"")+'</td></tr>').join("")+'</table></div>').join("");
+  H.push('<section class="vsec" id="v_labs"><h2>Blood tests</h2>'+(labs.length?labH:'<p class="vsub">None recorded.</p>')+'</section>');
+  /* breathing */
+  const br=(D.rrh||[]).filter(x=>x.state!=="worried").slice().sort((a,b)=>a.time-b.time),lim=D.rrl||30;
+  let brH='<p class="vsub">Breaths a minute, counted by the owner at rest or asleep. The vet\'s limit used was '+lim+'.</p>';
+  if(br.length>1){const w=560,h=120,mx=Math.max(lim+10,...br.map(x=>x.bpm)),px=i=>20+i*(w-40)/(br.length-1),py=v=>h-12-(v/mx)*(h-24);
+    brH+='<svg viewBox="0 0 '+w+' '+h+'" width="100%" role="img" aria-label="Breathing trend"><line x1="20" x2="'+(w-20)+'" y1="'+py(lim)+'" y2="'+py(lim)+'" stroke="#C8642F" stroke-dasharray="4 4"/><polyline fill="none" stroke="#213A2D" stroke-width="2.2" points="'+br.map((x,i)=>px(i)+","+py(x.bpm)).join(" ")+'"/>'+br.map((x,i)=>'<circle cx="'+px(i)+'" cy="'+py(x.bpm)+'" r="3.5" fill="'+(x.bpm>lim?"#a43f26":"#213A2D")+'"/>').join("")+'</svg>';}
+  brH+=(D.rrh&&D.rrh.length?'<div class="vscroll"><table class="vt"><tr><th>When</th><th>Per minute</th><th>State</th></tr>'+D.rrh.slice().sort((a,b)=>b.time-a.time).slice(0,15).map(x=>'<tr><td>'+E(fdt(x.time))+'</td><td class="'+(x.state!=="worried"&&x.bpm>lim?"out":"")+'">'+x.bpm+'</td><td>'+(x.state==="worried"?"Acting different":x.state==="resting"?"Resting":"Asleep")+'</td></tr>').join("")+'</table></div>':'<p class="vsub">No readings.</p>');
+  H.push('<section class="vsec" id="v_br"><h2>Breathing</h2>'+brH+'</section>');
+  /* timeline */
+  const ev=[];
+  docsL.forEach(d=>ev.push({d:dateOf(d),e:(d.label+": "+(d.title||d.med||"")).replace(/: $/,""),s:d.vet||""}));
+  vax.forEach(v=>{if(v.given)ev.push({d:v.given,e:"Vaccine given: "+v.name,s:""});});
+  labs.forEach(t=>ev.push({d:t.date,e:"Blood test"+(t.lab?" at "+t.lab:""),s:t.vals.length+(t.vals.length===1?" value":" values")}));
+  (D.meds||[]).forEach(m=>{if(m.start)ev.push({d:m.start,e:"Started "+m.name+(m.dose?" "+m.dose:""),s:m.sched});});
+  ev.sort((a,b)=>b.d.localeCompare(a.d));
+  H.push('<section class="vsec" id="v_tl"><h2>Timeline</h2><p class="vsub">Everything above in date order.</p>'+(ev.length?'<div class="vtl">'+ev.slice(0,80).map(x=>'<div><span class="d">'+E(fd(x.d))+'</span><div class="e">'+E(x.e)+'</div>'+(x.s?'<span class="d">'+E(x.s)+'</span>':"")+'</div>').join("")+'</div>':'<p class="vsub">Nothing yet.</p>')+'</section>');
+  /* questions */
+  H.push('<section class="vsec" id="v_q"><h2>Questions from the owner</h2><p class="vsub">Things the owner wants to ask at this visit.</p>'+((D.qs||[]).length?'<ul style="margin:0;padding-left:20px">'+D.qs.map(t=>'<li style="margin:5px 0">'+E(t)+'</li>').join("")+'</ul>':'<p class="vsub">None waiting.</p>')+'</section>');
+  H.push('<p class="vfoot">Bruno records what the owner enters and what it reads from documents. It does not diagnose or advise on treatment. Confirm doses with the owner.<br>This page is private to people who have the link, and the owner can stop sharing at any time.</p>');
+  H.push('<div class="vlb" id="vlb"><img id="vlbi" alt=""><div><a id="vlbd" download="document.jpg">Save image</a><button type="button" id="vlbx">Close</button></div></div>');
+  root.innerHTML=top+H.join("");
+  $("#vact").innerHTML='<button type="button" id="vprint">Print or save as PDF</button>';
+  $("#vprint").onclick=()=>window.print();
+  /* filters */
+  let ft="",fv="";
+  const apply=()=>document.querySelectorAll(".vdoc").forEach(el=>{el.style.display=((!ft||el.dataset.t===ft)&&(!fv||el.dataset.v===fv))?"":"none";});
+  document.querySelectorAll("#vf_t button").forEach(b=>b.onclick=()=>{ft=b.dataset.t;document.querySelectorAll("#vf_t button").forEach(x=>x.classList.toggle("on",x===b));apply();});
+  document.querySelectorAll("#vf_v button").forEach(b=>b.onclick=()=>{fv=b.dataset.v;document.querySelectorAll("#vf_v button").forEach(x=>x.classList.toggle("on",x===b));apply();});
+  /* images, loaded one at a time */
+  const lb=$("#vlb");$("#vlbx").onclick=()=>lb.classList.remove("on");lb.onclick=e=>{if(e.target===lb)lb.classList.remove("on");};
+  const imgs=[].slice.call(document.querySelectorAll(".vimg")).filter(el=>docsL.find(d=>d.id===el.dataset.doc&&d.hasImage));
+  (async()=>{for(const el of imgs){try{const src=await rpc("get_share_file",{p_token:VET_TOKEN,p_doc:el.dataset.doc});
+    if(typeof src==="string"&&/^data:image\//.test(src)){el.innerHTML='<img alt="Scanned document">';el.firstChild.src=src;el.onclick=()=>{$("#vlbi").src=src;$("#vlbd").href=src;lb.classList.add("on");};}else el.textContent="Photo unavailable";}
+    catch(e){el.textContent="Photo unavailable";}}})();
+}
+})();
+
+</script>
+<script>if(!VET_TOKEN){document.body.innerHTML="<p style='font-family:system-ui;max-width:520px;margin:40px auto;padding:0 16px'>This is the Bruno vet view. Open it with <code>?demo=1</code> to see sample data, or with <code>?vet=&lt;token&gt;</code> and your own Supabase project configured.</p>";}</script>
+</body></html>
